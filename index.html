@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى أم حور ✨</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: radial-gradient(circle at center, #2d122d 0%, #150517 70%, #09010c 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* شاشة قفل الباسورد */
+        #lock-screen {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        #lock-screen h2 {
+            font-size: 1.4rem;
+            color: #ff94b4;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        #password-input {
+            width: 100%;
+            padding: 12px 20px;
+            font-size: 1.2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+            text-align: center;
+            margin-bottom: 15px;
+            outline: none;
+            letter-spacing: 3px;
+        }
+
+        #password-input:focus {
+            border-color: #ff4d79;
+            box-shadow: 0 0 10px rgba(255, 77, 121, 0.5);
+        }
+
+        #login-btn {
+            background: #ff4d79;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        #login-btn:hover {
+            background: #ff2a5f;
+            box-shadow: 0 5px 15px rgba(255, 77, 121, 0.4);
+        }
+
+        #error-msg {
+            color: #ff4d4d;
+            font-size: 0.95rem;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* حاوية المحتوى الرئيسي */
+        #main-content {
+            display: none;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 620px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .icon-wrap {
+            font-size: 2.5rem;
+            color: #ff4d79;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #ff94b4;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* العداد التنازلي */
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            direction: ltr;
+        }
+
+        .box {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 3px solid #ff4d79;
+            border-radius: 16px;
+            padding: 15px 10px;
+            min-width: 80px;
+            flex: 1;
+        }
+
+        .num {
+            display: block;
+            font-size: 2.2rem;
+            font-weight: 700;
+            font-family: monospace, sans-serif;
+            color: #ffffff;
+        }
+
+        .label {
+            display: block;
+            font-size: 0.85rem;
+            color: #d6b2d6;
+            margin-top: 6px;
+        }
+
+        /* الرسالة الكبيرة النهائية */
+        .message-box {
+            display: none;
+            animation: fadeIn 1.8s ease-out forwards;
+            padding: 10px 5px;
+        }
+
+        .main-wish {
+            font-size: 2.2rem;
+            color: #ff4d79;
+            font-weight: 700;
+            margin-bottom: 25px;
+            display: block;
+            text-shadow: 0 0 15px rgba(255, 77, 121, 0.3);
+        }
+
+        .sub-text {
+            font-size: 1.35rem;
+            color: #fceeff;
+            line-height: 1.9;
+            font-weight: 500;
+            text-align: justify;
+            text-justify: inter-word;
+        }
+
+        .sub-text p {
+            margin-bottom: 15px;
+        }
+
+        /* تأثيرات الحركة */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 480px) {
+            #main-content, #lock-screen { padding: 30px 15px; }
+            h1 { font-size: 1.3rem; }
+            .num { font-size: 1.8rem; }
+            .box { min-width: 65px; }
+            .main-wish { font-size: 1.7rem; }
+            .sub-text { font-size: 1.15rem; line-height: 1.8; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- تم تغيير الرابط لعزف بيانو رومانسي هادئ جداً يعمل مباشرة -->
+    <audio id="bg-music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" preload="auto" loop></audio>
+
+    <div id="lock-screen">
+        <div class="icon-wrap">🔒</div>
+        <h2>اكتبي تاريخ اليوم اللي قولتلك احفظيه ي بنوتي ✨</h2>
+        <input type="password" id="password-input" placeholder="أدخل كلمة المرور السرية">
+        <button id="login-btn" onclick="checkPassword()">افتح الصفحة</button>
+        <p id="error-msg">كلمة المرور غير صحيحة، حاول مجدداً! 🌸</p>
+    </div>
+
+    <div id="main-content">
+        <div class="icon-wrap" id="heart-icon">❤️</div>
+        
+        <h1 id="title-text">كل دقيقة بتمر بنقرب من ان قمري يكبر سنه... ✨</h1>
+
+        <div class="countdown-container" id="timer-grid">
+            <div class="box">
+                <span class="num" id="days">00</span>
+                <span class="label">أيام</span>
+            </div>
+            <div class="box">
+                <span class="num" id="hours">00</span>
+                <span class="label">ساعات</span>
+            </div>
+            <div class="box">
+                <span class="num" id="minutes">00</span>
+                <span class="label">دقائق</span>
+            </div>
+            <div class="box">
+                <span class="num" id="seconds">00</span>
+                <span class="label">ثواني</span>
+            </div>
+        </div>
+
+        <div class="message-box" id="secret-message">
+            <span class="main-wish">كل سنه وانت طيبه ي ام حور ❤️</span>
+            <div class="sub-text">
+                <p>انت مش مجرد احلي و اقرب الناس ليا لا انت كل الناس حبي كل يوم بيزيد بكل ما اريد.</p>
+                <p>كل سنه وانت معايا عمر قلبي ما حب حد للدرجه دي، بحبك للابد وبحبك بلا حدود.. بحبك وانت معايا وويايا، وبحبك لمجرد انك حنين. بحب كل ضحكه فيكي، صوتك دايما هو الاعلي لوداني والاقرب لقلبي، وصورتك دايما مرسومة ف بالي.. يمكن محبتش وجود حد قد ما حبيت وجودك واتمسكت بيه حبيتك كلك ع بعضك م عارف ازاي بجد بحبك كل الحب ده م عارف عملتي اي ف قلبي كل سنه وانت طيبه ي ام حوور H.B.D YAA ROOHY. ✨❤️</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let musicStarted = false;
+        const music = document.getElementById("bg-music");
+
+        function checkPassword() {
+            const input = document.getElementById("password-input").value;
+            const correctPassword = "2262025";
+            
+            if (input === correctPassword) {
+                document.getElementById("lock-screen").style.display = "none";
+                document.getElementById("main-content").style.display = "block";
+                
+                // الموسيقى الهادئة ستعمل مباشرة عند الدخول الصحيح
+                music.play().then(() => {
+                    musicStarted = true;
+                }).catch(error => {
+                    console.log("تعذر التشغيل التلقائي بسبب سياسة المتصفح.");
+                });
+
+                updateCountdown();
+            } else {
+                const error = document.getElementById("error-msg");
+                error.style.display = "block";
+                document.getElementById("password-input").value = "";
+            }
+        }
+
+        document.getElementById("password-input").addEventListener("keyup", function(event) {
+            if (event.key === "Enter") {
+                checkPassword();
+            }
+        });
+
+        // تم ضبط موعد العداد التنازلي: 11 يونيو 2026
+        const targetTime = new Date("June 11, 2026 00:00:00").getTime();
+
+        function updateCountdown() {
+            const currentTime = new Date().getTime();
+            const timeLeft = targetTime - currentTime;
+
+            const d = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const h = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+            if (timeLeft <= 0) {
+                clearInterval(intervalId);
+                document.getElementById("timer-grid").style.display = "none";
+                document.getElementById("title-text").style.display = "none";
+                document.getElementById("heart-icon").style.animation = "pulse 1s infinite";
+                document.getElementById("secret-message").style.display = "block";
+                
+                if(!musicStarted) {
+                    music.play().catch(e => console.log(e));
+                    musicStarted = true;
+                }
+                return;
+            }
+
+            document.getElementById("days").textContent = d < 10 ? "0" + d : d;
+            document.getElementById("hours").textContent = h < 10 ? "0" + h : h;
+            document.getElementById("minutes").textContent = m < 10 ? "0" + m : m;
+            document.getElementById("seconds").textContent = s < 10 ? "0" + s : s;
+        }
+
+        const intervalId = setInterval(updateCountdown, 1000);
+    </script>
+
+</body>
+</html>
